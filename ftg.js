@@ -710,7 +710,7 @@
   }
   I.orn = { key: keySvg, seal: seal, sigil: sigil, medal: medal, shield: shieldSvg, rank: rankBadge, circle: wheelSvg };
 
-  /* ---------- la testata ---------- */
+  /* ---------- la testata: barra nera con la linguetta del logo, poi il banner ---------- */
   function navHtml(mini) {
     var comp = COMPS.map(function (c) { return '<a href="' + compHref(c[0]) + '">' + ico(c[2], 15) + "<span>" + c[1] + "</span></a>"; }).join("");
     var map = Object.keys(TREE).map(function (a) {
@@ -720,14 +720,14 @@
           return '<a class="ftg-mm-sec" href="/?f=' + p[0] + '">' + esc(NAMES[p[0]]) + "</a>" + p[1].map(function (s) { return '<a class="ftg-mm-sub" href="/?f=' + s + '">' + esc(NAMES[s]) + "</a>"; }).join("");
         }).join("") + "</div>";
     }).join("");
-    var L = function (h, i, t) { return '<a href="' + h + '">' + ico(i, 15) + "<span>" + t + "</span></a>"; };
+    var L = function (h, i, t) { return '<a href="' + h + '">' + ico(i, 14) + "<span>" + t + "</span></a>"; };
     return '<nav class="ftg-nav' + (mini ? " ftg-nav-mini" : "") + '" aria-label="Sezioni">' +
       '<div class="ftg-nav-l">' + L("/", "home", "Home") + L("/?f=" + S.bacheca, "scroll", "Il Sorciere") + L("/?f=" + S.manuale, "book", "Manuale") +
-      '<div class="ftg-dd"><button type="button" aria-expanded="false">' + ico("gem", 15) + "<span>Compendio</span>" + ico("chev", 12) + '</button><div class="ftg-dd-panel ftg-comp-menu">' + comp + "</div></div></div>" +
-      (mini ? "" : '<a class="ftg-nav-logo" href="/" aria-label="Home">' + wheelSvg("ftg-nav-circle") + "<b>FT</b></a>") +
+      '<div class="ftg-dd"><button type="button" aria-expanded="false">' + ico("gem", 14) + "<span>Compendio</span>" + ico("chev", 11) + '</button><div class="ftg-dd-panel ftg-comp-menu">' + comp + "</div></div></div>" +
+      (mini ? "" : '<a class="ftg-nav-logo" href="/" aria-label="Fairy Tail GDR, home"><b>Fairy Tail</b><small>GDR · X' + String(icDate().y) + "</small></a>") +
       '<div class="ftg-nav-r">' + L("/?f=" + S.schedario, "users", "Maghi") + L("/?f=" + S.bachecaMissioni, "shield", "Missioni") +
-      '<div class="ftg-dd ftg-dd-map"><button type="button" aria-expanded="false">' + ico("map", 15) + "<span>Fiore</span>" + ico("chev", 12) + '</button><div class="ftg-dd-panel ftg-mm">' + map + "</div></div>" +
-      '<form class="ftg-find" action="/" method="get" role="search"><input type="hidden" name="act" value="Search"><input type="hidden" name="f" value="all"><input type="search" name="q" placeholder="Cerca…" aria-label="Cerca">' + ico("search", 15) + "</form>" +
+      '<div class="ftg-dd ftg-dd-map"><button type="button" aria-expanded="false">' + ico("map", 14) + "<span>Fiore</span>" + ico("chev", 11) + '</button><div class="ftg-dd-panel ftg-mm">' + map + "</div></div>" +
+      '<form class="ftg-find" action="/" method="get" role="search"><input type="hidden" name="act" value="Search"><input type="hidden" name="f" value="all"><input type="search" name="q" placeholder="Cerca…" aria-label="Cerca">' + ico("search", 14) + "</form>" +
       themeBtn() + "</div></nav>";
   }
   function masthead() {
@@ -735,18 +735,12 @@
     var home = d.body.id === "board", t = icDate(), f = nextFeast(t.d);
     var m = el("header", "ftg-mast" + (home ? " is-home" : ""));
     m.id = "ftg-mast";
-    var rings = ""; for (var r = 0; r < 9; r++) rings += "<i></i>";
-    m.innerHTML =
-      '<div class="ftg-mast-top"><span class="ftg-mt-hi">' + ico("sparkle", 13) + '<b data-ftg-hi>Benvenuto, viandante</b></span><span class="ftg-mt-q">“Nessun mago cammina da solo”</span>' +
-      '<span class="ftg-mt-r"><span class="ftg-lcd" data-ftg-clock>MG --:--</span><span class="ftg-mt-wx" data-ftg-wx0>Magnolia</span></span></div>' +
-      '<div class="ftg-hero"><div class="ftg-hero-img" role="img" aria-label="La gilda al completo"></div><span class="ftg-rings" aria-hidden="true">' + rings + "</span>" +
-      '<span class="ftg-tape ftg-tape-a" aria-hidden="true"></span><span class="ftg-tape ftg-tape-b" aria-hidden="true"></span>' +
-      '<a class="ftg-hero-t" href="/">' + wheelSvg("ftg-hero-circle") + '<small class="ftg-hero-k">Gioco di ruolo · Regno di Fiore · ' + t.ne + '</small><b class="ftg-tt">Fairy Tail</b><em class="ftg-tt-s">Oltre ogni legame</em>' +
-      '<span class="ftg-hero-tag">Unisci le forze. Scrivi la tua leggenda.<br>Il tuo viaggio nella magia comincia qui.</span>' + stole("ftg-hero-stole") + "</a>" +
-      '<span class="ftg-hero-note" aria-hidden="true">Nella gilda<br>più rumorosa<br>di Fiore!</span>' +
-      '<div class="ftg-hero-date"><span>' + ico("star", 12) + t.day + " " + t.n + " " + t.m + " " + t.ne + "</span>" +
-      (f ? "<span>" + ico("bell", 12) + esc(f.n.charAt(0).toUpperCase() + f.n.slice(1)) + " tra " + f.g + (f.g === 1 ? " giorno" : " giorni") + "</span>" : "") +
-      '<span data-ftg-wx>Magnolia: si guarda il cielo…</span></div></div>' + navHtml();
+    var fn = f ? f.n.charAt(0).toUpperCase() + f.n.slice(1) : "";
+    m.innerHTML = navHtml() +
+      '<div class="ftg-hero"><div class="ftg-hero-img" role="img" aria-label="La gilda al completo"></div>' +
+      '<div class="ftg-hl ftg-hl-top"><span>Fairy Tail GDR /// Regno di Fiore /// Anno ' + t.ne + '</span><span><b data-ftg-clock>MG --:--</b> /// <b data-ftg-wx0>Magnolia</b></span></div>' +
+      '<a class="ftg-hero-t" href="/"><small>È arrivato il momento di scrivere la tua leggenda</small><b class="ftg-tt">Fairy Tail</b><em class="ftg-tt-s">GDR /// Oltre ogni legame</em></a>' +
+      '<div class="ftg-hl ftg-hl-bot"><span data-ftg-hi>Benvenuto, viandante</span><span>' + t.day + " " + t.n + " " + t.m + " " + t.ne + (f ? " /// " + esc(fn) + " tra " + f.g + (f.g === 1 ? " giorno" : " giorni") : "") + '</span><span data-ftg-wx>Magnolia: si guarda il cielo…</span></div></div>';
     var c = q(".container");
     if (!c) return;
     var after = q("#ffHtmlLogoEnd", c);
@@ -757,12 +751,12 @@
     if (me && txt(me)) qa("[data-ftg-hi]").forEach(function (x) { x.textContent = "Bentornato, " + txt(me); });
     weather().then(function (w) {
       qa("[data-ftg-wx]").forEach(function (x) { x.textContent = "Magnolia: " + w.t + "°, " + w.w + (w.v ? " · vento " + w.v + " km/h" : ""); });
-      qa("[data-ftg-wx0]").forEach(function (x) { x.textContent = w.t + "° · " + w.w; });
+      qa("[data-ftg-wx0]").forEach(function (x) { x.textContent = w.t + "° " + w.w; });
     }).catch(function () { qa("[data-ftg-wx]").forEach(function (x) { x.textContent = "Magnolia: cielo di festa"; }); });
     var tk = function () { var h = ""; try { h = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" }); } catch (e) {} qa("[data-ftg-clock]").forEach(function (x) { x.textContent = "MG " + h; }); qa("[data-ftg-clock2]").forEach(function (x) { x.textContent = h; }); };
     tk(); setTimeout(tk, 900); setInterval(tk, 30000);
     /* barra compatta quando la testata esce dallo schermo */
-    var mini = el("div", "ftg-mini", '<a class="ftg-mini-t" href="/">' + wheelSvg("ftg-mini-key") + "Fairy Tail <small>GDR</small></a>" + navHtml(true));
+    var mini = el("div", "ftg-mini", '<a class="ftg-mini-t" href="/">Fairy Tail <small>GDR</small></a>' + navHtml(true));
     d.body.appendChild(mini);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) { H.classList.toggle("ftg-stuck", !en[0].isIntersecting); }, { rootMargin: "-40px 0px 0px 0px" }).observe(q(".ftg-nav", m));
@@ -1004,7 +998,12 @@
     var offIds = [S.chiacchiere, S.giochi, S.concluse];
     var off = '<article class="ftg-bn ftg-bn-off is-s" style="--ac:#8a6a3a"><header class="ftg-bn-h"><span class="ftg-bn-badge">' + ico("fire", 18) + '</span><div><h3><a href="/?f=' + S.chiacchiere + '">Fuori dal gioco</a></h3><p>Relax, giochi e l’archivio delle imprese</p></div><b class="ftg-bn-num">✦</b></header><ul class="ftg-bn-list">' + offIds.map(function (f) { return secRow(f, true); }).join("") + "</ul></article>";
     var s = el("section", "ftg-bento");
-    s.innerHTML = '<header class="ftg-strip"><span class="ftg-strip-i">' + shieldSvg("", "#b8322a") + '</span><div><h2>Sezioni di gioco</h2><p>Vivi la tua avventura. Scrivi la tua leggenda.</p></div><span class="ftg-strip-tape" aria-hidden="true"></span></header>' +
+    var imgUrl = function (src) { return /^img:/.test(src) ? IMGB + src.slice(4) + ".jpg" : src; };
+    var panels = ["gilda", "missioni", "magnolia", "fiore", "altreterre", "universi"].map(function (a, i) {
+      var A = AREAS[a], f = a === "missioni" ? S.bachecaMissioni : TREE[a][0][0];
+      return '<a class="ftg-sp" href="/?f=' + f + '" style="--ac:' + A.c + ";--i:" + i + '"><span class="ftg-sp-img" style="background-image:url(\'' + imgUrl(A.img) + '\')"></span><b><i>' + A.num + "</i>" + esc(A.n) + "</b></a>";
+    }).join("");
+    s.innerHTML = '<header class="ftg-slash"><div class="ftg-slash-t"><small>/// Sezioni di gioco /// Anno ' + esc(icDate().ne) + '</small><h2>Vivi la tua<br>leggenda</h2><p>Scegli un luogo, apri una giocata, parti in missione.</p></div><div class="ftg-slash-p">' + panels + "</div></header>" +
       '<div class="ftg-bn-g">' +
       bentoCard("gilda", "ftg-bn-gilda is-wide", ids("gilda").filter(function (f) { return f !== S.bachecaMissioni; })) + miss +
       bentoCard("magnolia", "ftg-bn-c is-s", ids("magnolia")) + bentoCard("fiore", "ftg-bn-c is-s", ids("fiore")) + bentoCard("altreterre", "ftg-bn-c is-s", ids("altreterre")) +
@@ -2677,6 +2676,12 @@
     });
   }
 
+  /* ---------- le scritte giganti in filigrana dietro i titoli di sezione ---------- */
+  function ghosts() {
+    var run = function () { qa(".ftg-sec-h").forEach(function (h) { if (h.hasAttribute("data-ghost")) return; var t = q("h2", h); if (t && txt(t)) h.setAttribute("data-ghost", txt(t)); }); };
+    run(); setTimeout(run, 1200); setTimeout(run, 4000);
+  }
+
   function init() {
     if (I.ready) return;
     I.ready = true;
@@ -2692,6 +2697,7 @@
     safe(misc, "varie");
     safe(footer, "piede");
     tools();
+    safe(ghosts, "scritte");
     d.body.classList.add("ftg-ready");
     /* il registro si aggiorna in silenzio */
     setTimeout(function () { I.d.index(); }, 1200);
