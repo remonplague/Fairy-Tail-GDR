@@ -1896,7 +1896,7 @@ html.ftg-skin .ftg-nav-l > a:hover, html.ftg-skin .ftg-nav-r > a:hover, html.ftg
 html.ftg-skin .ftg-nav-l > a::before, html.ftg-skin .ftg-nav-r > a::before { content: ""; position: absolute; left: 10px; right: 10px; bottom: 9px; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 html.ftg-skin .ftg-nav-l > a:hover::before, html.ftg-skin .ftg-nav-r > a:hover::before { transform: scaleX(1); }
 html.ftg-skin .ftg-nav > a::after, html.ftg-skin .ftg-dd > button::after { content: none !important; }
-html.ftg-skin .ftg-nav-logo { position: relative; z-index: 2; display: grid; place-items: center; align-content: center; gap: 2px; height: 62px; margin: 0 0 -18px; padding: 0 58px; background: var(--desk2); clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 30px 100%); text-decoration: none !important; }
+html.ftg-skin .ftg-nav-logo { position: relative; z-index: 2; display: grid !important; grid-auto-flow: row !important; flex-direction: column; place-items: center; align-content: center; gap: 3px; height: 62px; margin: 0 0 -18px; padding: 0 58px; background: var(--desk2); clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 30px 100%); text-decoration: none !important; }
 html.ftg-skin .ftg-nav-logo b { font: italic 900 26px/1 var(--f-black); font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; color: #fff; white-space: nowrap; }
 html.ftg-skin .ftg-nav-logo small { font: 700 9px/1 var(--f-type); letter-spacing: .3em; text-transform: uppercase; color: var(--acc); }
 html.ftg-skin .ftg-nav-logo:hover b { color: var(--acc); }
@@ -1906,6 +1906,7 @@ html.ftg-skin .ftg-nav .ftg-find input:focus { width: 160px !important; border-c
 html.ftg-skin .ftg-nav .ftg-find .ftg-ico { right: 7px !important; color: var(--acc) !important; }
 html.ftg-skin .ftg-theme { height: 26px !important; padding: 0 10px !important; border: 1px solid #333 !important; border-radius: 0 !important; background: #111 !important; color: #eee !important; font: 700 10px/1 var(--f-type) !important; letter-spacing: .08em !important; text-transform: uppercase; }
 html.ftg-skin .ftg-theme .ftg-ico { color: var(--acc2) !important; }
+html.ftg-skin .ftg-theme b { color: inherit !important; font: inherit !important; }
 html.ftg-skin .ftg-theme:hover { background: var(--acc) !important; border-color: var(--acc) !important; color: #fff !important; }
 html.ftg-skin .ftg-dd-panel { border-radius: 0 !important; border: 0 !important; border-top: 3px solid var(--acc) !important; background: var(--bg2) !important; box-shadow: 0 30px 60px rgba(0, 0, 0, .6) !important; }
 html.ftg-skin .ftg-comp-menu a { font: 700 13px/1.1 var(--f-sc) !important; letter-spacing: .04em; text-transform: uppercase; }
@@ -2122,10 +2123,10 @@ html.ftg-skin .ftg-evs li p { margin: 2px 0 0; font: 700 9.5px/1.3 var(--f-type)
 
 /* ---------- il banner delle sezioni di gioco: titolo enorme e pannelli inclinati ---------- */
 html.ftg-skin .ftg-bento { display: grid; gap: 18px; }
-html.ftg-skin .ftg-slash { position: relative; display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.5fr); align-items: stretch; min-height: 300px; overflow: hidden; background: repeating-linear-gradient(115deg, transparent 0 16px, rgba(255, 255, 255, .03) 16px 17px), radial-gradient(ellipse at 30% 50%, #2a2b30, #0b0b0c 70%); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+html.ftg-skin .ftg-slash { position: relative; display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.45fr); align-items: stretch; min-height: 300px; overflow: hidden; background: repeating-linear-gradient(115deg, transparent 0 16px, rgba(255, 255, 255, .03) 16px 17px), radial-gradient(ellipse at 30% 50%, #2a2b30, #0b0b0c 70%); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
 html.ftg-skin .ftg-slash-t { position: relative; z-index: 2; display: grid; align-content: center; gap: 10px; padding: 30px 10px 30px 34px; color: #fff; }
 html.ftg-skin .ftg-slash-t small { font: 700 10px/1.3 var(--f-type); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
-html.ftg-skin .ftg-slash-t h2 { margin: 0; font: italic 900 clamp(40px, 5vw, 72px)/.88 var(--f-black); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; color: #fff; text-shadow: 4px 4px 0 #000; }
+html.ftg-skin .ftg-slash-t h2 { margin: 0; font: italic 900 clamp(36px, 4.2vw, 58px)/.9 var(--f-black); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; color: #fff; text-shadow: 4px 4px 0 #000; }
 html.ftg-skin .ftg-slash-t p { margin: 0; max-width: 300px; font: 700 10.5px/1.5 var(--f-type); letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .65); }
 html.ftg-skin .ftg-slash-p { position: relative; display: flex; gap: 10px; padding: 18px 30px 18px 10px; }
 html.ftg-skin .ftg-sp { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transform: skewX(-12deg); background: #222; box-shadow: 0 0 0 3px #f3f1ec; transition: flex-grow .4s cubic-bezier(.2, .7, .2, 1); text-decoration: none !important; }
@@ -2538,10 +2539,10 @@ html.ftg-skin .ftg-cp-f { border-color: var(--ink) !important; }
 html.ftg-skin .ftg-cp-f input { border-radius: 0 !important; }
 /* l'Emporio dei Premi */
 html.ftg-skin .ftg-emp { display: grid; gap: 10px; margin: 0 0 30px; }
-html.ftg-skin .ftg-emp-i { position: relative; display: grid; grid-template-columns: 88px 48px minmax(0, 1fr) 200px; gap: 16px; align-items: center; padding: 10px 18px 10px 10px; background: var(--card); border-left: 5px solid var(--rb); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+html.ftg-skin .ftg-emp-i { position: relative; display: grid; grid-template-columns: 88px 66px minmax(0, 1fr) 200px; gap: 16px; align-items: center; padding: 10px 18px 10px 10px; background: var(--card); border-left: 5px solid var(--rb); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
 html.ftg-skin .ftg-emp-med { display: grid; place-items: center; width: 84px; height: 84px; overflow: hidden; background: #111; clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%); }
 html.ftg-skin .ftg-emp-med img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
-html.ftg-skin .ftg-emp-n { font: italic 900 30px/1 var(--f-black); font-stretch: 125%; color: var(--rb); text-align: center; }
+html.ftg-skin .ftg-emp-n { font: italic 900 28px/1 var(--f-black); font-stretch: 112%; color: var(--rb); text-align: center; white-space: nowrap; }
 html.ftg-skin .ftg-emp-b h3 { margin: 0 0 4px; font: italic 900 21px/1.05 var(--f-black); font-stretch: 112%; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); }
 html.ftg-skin .ftg-emp-b p { margin: 0; font: 14.5px/1.5 var(--f-body); color: var(--ink2); }
 html.ftg-skin .ftg-emp-b .ftg-emp-no { margin-top: 4px; font: 700 10px/1.4 var(--f-type); letter-spacing: .03em; text-transform: uppercase; color: var(--ink3); }
