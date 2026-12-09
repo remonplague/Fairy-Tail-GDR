@@ -1889,6 +1889,9 @@ html.ftg-skin :is(.ftg-welcome, .ftg-so, .ftg-info > .ftg-box, .ftg-bn, .ftg-str
   box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px color-mix(in srgb, var(--gold2) 70%, transparent), inset 0 0 40px rgba(150, 110, 50, .14), 0 18px 40px -18px rgba(0, 0, 0, .75) !important;
 }
 
+/* ForumFree centra ogni div con "margin: 0 auto": dentro i componenti della skin i div tornano ad allungarsi */
+html.ftg-skin :where(.ftg-home, .ftg-mast, .ftg-mini, .ftg-statbar, .ftg-colophon, .ftg-ds, .ftg-cp, .ftg-chap, .ftg-reg, .ftg-sched, .ftg-idx, .ftg-bul, .ftg-fmap, .ftg-vie, .ftg-emp, .ftg-shops, .ftg-tool-ranks) div { margin-left: 0; margin-right: 0; }
+
 
 /* ---------- la testata: il banner della gilda ---------- */
 html.ftg-skin .ftg-mast { padding: 18px 0 0 !important; margin: 0 0 34px !important; text-align: left !important; }
